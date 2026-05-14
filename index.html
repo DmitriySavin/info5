@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Історія одного винаходу — Телефон</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 8%;
+            background:
+                linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '☎';
+            position: absolute;
+            right: -40px;
+            top: 50px;
+            font-size: 420px;
+            opacity: 0.08;
+        }
+
+        .hero-text {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 78px;
+            line-height: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.92;
+            line-height: 1.8;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 22px;
+            border-radius: 999px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 110px 8%;
+        }
+
+        .section-title {
+            font-size: 52px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 5px;
+            border-radius: 20px;
+            background: #2563eb;
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+        }
+
+        .card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #2563eb;
+        }
+
+        .card p {
+            line-height: 1.8;
+            color: #374151;
+        }
+
+        /* TIMELINE */
+
+        .timeline {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #cbd5e1;
+        }
+
+        .timeline-item {
+            width: 50%;
+            padding: 25px 40px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-box {
+            background: white;
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #2563eb;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+
+        .timeline-box h4 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        /* QUOTE */
+
+        .quote {
+            margin: 60px 8%;
+            padding: 80px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #1e293b, #111827);
+            color: white;
+            text-align: center;
+        }
+
+        .quote p {
+            font-size: 34px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:950px) {
+
+            .hero {
+                padding: 60px 30px;
+            }
+
+            .hero h1 {
+                font-size: 54px;
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                text-align: left !important;
+                padding-left: 60px;
+                padding-right: 10px;
+            }
+
+            .timeline-item::before {
+                left: 10px !important;
+            }
+
+            .quote {
+                padding: 50px 30px;
+            }
+
+            .quote p {
+                font-size: 24px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+
+        <div class="hero-text">
+            <h1>Історія одного винаходу — Телефон</h1>
+
+            <p>
+                Телефон став одним із найважливіших винаходів людства, який назавжди змінив спосіб спілкування між
+                людьми.
+            </p>
+
+            <div class="hero-badge">
+                Від перших дзвінків до сучасних смартфонів
+            </div>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2 class="section-title">Поява телефону</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Олександр Белл</h3>
+                <p>
+                    У 1876 році Олександр Грем Белл запатентував телефон та здійснив перший успішний дзвінок.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Перший зв’язок</h3>
+                <p>
+                    Телефон дозволив людям передавати голос на великі відстані майже миттєво.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Розвиток</h3>
+                <p>
+                    З часом телефони стали доступними для мільйонів людей у всьому світі.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2 class="section-title">Еволюція телефону</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-box">
+                    <h4>1876</h4>
+                    <p>Створення першого телефону Олександром Беллом.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-box">
+                    <h4>XX століття</h4>
+                    <p>Поширення домашніх телефонів та телефонних мереж.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-box">
+                    <h4>1980-ті</h4>
+                    <p>Поява перших мобільних телефонів.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-box">
+                    <h4>Сьогодні</h4>
+                    <p>Смартфони стали частиною повсякденного життя людей.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="quote">
+        <p>
+            “Телефон не лише з’єднав людей — він змінив увесь світ.”
+        </p>
+    </div>
+
+    <section class="section">
+
+        <h2 class="section-title">Вплив винаходу</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Спілкування</h3>
+                <p>
+                    Люди отримали можливість швидко контактувати незалежно від відстані.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Технології</h3>
+                <p>
+                    Телефон став основою розвитку сучасних цифрових технологій.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Сучасність</h3>
+                <p>
+                    Смартфони поєднують зв’язок, інтернет, фото та безліч інших функцій.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Історія винаходів продовжує змінювати світ.
+    </footer>
+
+</body>
+
+</html>
